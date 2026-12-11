@@ -486,7 +486,7 @@ Test(numutils_tests, bstd_number_to_int__number_value_eq_0){
  * in:
  * number.value = 999999999;
  * number.scale = 0;
- * number.length = 4;
+ * number.length = 9;
  * number.isSigned = false;
  * number.positive = true;
  *
@@ -497,8 +497,8 @@ Test(numutils_tests, bstd_number_to_int__number_value_eq_0){
 Test(numutils_tests, bstd_number_to_int__number_value_eq_max){
     bstd_number number;
     number.value = 999999999;
-    number.scale = 3;
-    number.length = 4;
+    number.scale = 0;
+    number.length = 9;
     number.isSigned = false;
     number.positive = true;
 
@@ -522,8 +522,8 @@ Test(numutils_tests, bstd_number_to_int__number_value_eq_max){
  */
 Test(numutils_tests, bstd_number_to_int__number_length_eq_1){
     bstd_number number;
-    number.value = 5555;
-    number.scale = 3;
+    number.value = 5;
+    number.scale = 0;
     number.length = 1;
     number.isSigned = false;
     number.positive = true;
@@ -531,7 +531,7 @@ Test(numutils_tests, bstd_number_to_int__number_length_eq_1){
 
     uint64_t res = bstd_number_to_int(&number);
 
-    cr_assert_eq(5555, res);
+    cr_assert_eq(5, res);
 
 }
 
@@ -540,7 +540,7 @@ Test(numutils_tests, bstd_number_to_int__number_length_eq_1){
  *
  * in:
  * number.value = 5555;
- * number.scale = 3;
+ * number.scale = 0;
  * number.length = 9;
  * number.isSigned = false;
  * number.positive = true;
@@ -552,7 +552,7 @@ Test(numutils_tests, bstd_number_to_int__number_length_eq_1){
 Test(numutils_tests, bstd_number_to_int__number_length_eq_9){
     bstd_number number;
     number.value = 5555;
-    number.scale = 3;
+    number.scale = 0;
     number.length = 9;
     number.isSigned = false;
     number.positive = true;
@@ -860,7 +860,7 @@ Test(numutils_tests, bstd_number_to_double__number_length_eq_9){
 
 
 /**
- * Tests for char *bstd_number_to_cstr(const bstd_number number)
+ * Tests for char *bstd_number_to_cstr(bstd_number* number)
  *
  * Equivalence classes:
  * +--------------------------+--------------------------------+--------------------------------------------+
@@ -915,7 +915,7 @@ Test(numutils_tests, bstd_number_to_cstr__pos_unsigned){
     number.positive = true;
 
 
-    char* res = bstd_number_to_cstr(number);
+    char* res = bstd_number_to_cstr(&number);
 
     cr_assert_str_eq("5.555", res);
 
@@ -950,9 +950,9 @@ Test(numutils_tests, bstd_number_to_cstr__signed_pos){
     number.isSigned = true;
     number.positive = true;
 
-    char* res = bstd_number_to_cstr(number);
+    char* res = bstd_number_to_cstr(&number);
 
-    cr_assert_str_eq("5.555", res);
+    cr_assert_str_eq(res, "+5.555");
 }
 
 /*
@@ -985,9 +985,9 @@ Test(numutils_tests, bstd_number_to_cstr__signed_neg){
     number.isSigned = true;
     number.positive = false;
 
-    char* res = bstd_number_to_cstr(number);
+    char* res = bstd_number_to_cstr(&number);
 
-    cr_assert_str_eq("5.555", res);
+    cr_assert_str_eq(res, "-5.555");
 }
 
 
@@ -1015,7 +1015,7 @@ Test(numutils_tests, bstd_number_to_cstr__number_value_eq_0){
     number.isSigned = false;
     number.positive = true;
 
-    char* res = bstd_number_to_cstr(number);
+    char* res = bstd_number_to_cstr(&number);
 
     cr_assert_str_eq("0.000", res);
 }
@@ -1043,7 +1043,7 @@ Test(numutils_tests, bstd_number_to_cstr__number_value_eq_max){
     number.isSigned = false;
     number.positive = true;
 
-    char* res = bstd_number_to_cstr(number);
+    char* res = bstd_number_to_cstr(&number);
     cr_assert_str_eq("9.999" , res);
 }
 
@@ -1071,7 +1071,7 @@ Test(numutils_tests, bstd_number_to_cstr__number_scale_eq_0){
     number.isSigned = false;
     number.positive = true;
 
-    char* res = bstd_number_to_cstr(number);
+    char* res = bstd_number_to_cstr(&number);
     cr_assert_str_eq("5555", res);
 }
 
@@ -1098,8 +1098,8 @@ Test(numutils_tests, bstd_number_to_cstr__number_scale_eq_9){
     number.isSigned = false;
     number.positive = true;
 
-    char* res = bstd_number_to_cstr(number);
-    cr_assert_str_eq(".000005555", res);
+    char* res = bstd_number_to_cstr(&number);
+    cr_assert_str_eq(res, ".000005555");
 
 }
 
@@ -1125,7 +1125,7 @@ Test(numutils_tests, bstd_number_to_cstr__number_length_eq_1){
     number.isSigned = false;
     number.positive = true;
 
-    char* res = bstd_number_to_cstr(number);
+    char* res = bstd_number_to_cstr(&number);
     cr_assert_str_eq("5", res);
 }
 
@@ -1151,8 +1151,8 @@ Test(numutils_tests, bstd_number_to_cstr__number_length_eq_9){
     number.isSigned = false;
     number.positive = true;
 
-    char* res = bstd_number_to_cstr(number);
-    cr_assert_str_eq("000005.555", res);
+    char* res = bstd_number_to_cstr(&number);
+    cr_assert_str_eq(res, "000005.555");
 }
 
 
